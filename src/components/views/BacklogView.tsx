@@ -413,8 +413,8 @@ export default function BacklogView({
                 its transit leg to Cádiz.
               </CardDescription>
             </div>
-            <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
-              <Filter className="ml-1.5 h-3.5 w-3.5 text-slate-400" />
+            <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1 shrink-0 overflow-x-auto">
+              <Filter className="ml-1.5 h-3.5 w-3.5 text-slate-400 shrink-0" />
               {(
                 ["ALL", "Mediterranean", "North Atlantic", "North Sea"] as const
               ).map((region) => (
@@ -422,7 +422,7 @@ export default function BacklogView({
                   key={region}
                   type="button"
                   onClick={() => setRegionFilter(region)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     regionFilter === region
                       ? "bg-[#0B2545] text-white"
                       : "text-slate-600 hover:text-[#0B2545]"

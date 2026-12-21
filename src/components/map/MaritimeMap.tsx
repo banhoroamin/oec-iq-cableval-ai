@@ -70,16 +70,20 @@ export default function MaritimeMap({
   return (
     <div className="relative h-[440px] w-full overflow-hidden rounded-xl border border-slate-200">
       <MapContainer
-        center={[43.2, 2.5]}
-        zoom={5}
+        center={[44.0, 2.0]}
+        zoom={4}
         minZoom={3}
         maxZoom={10}
         scrollWheelZoom={true}
         className="h-full w-full"
       >
         <TileLayer
-          attribution='&copy; <a href="https://carto.com/">CARTO</a> &copy; OpenStreetMap'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          attribution="Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ"
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+        />
+        <TileLayer
+          url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+          opacity={0.75}
         />
 
         {/* Cádiz Recycling Hub Marker */}
@@ -253,7 +257,7 @@ export default function MaritimeMap({
       </MapContainer>
 
       {/* Floating Legend */}
-      <div className="pointer-events-auto absolute bottom-3 left-3 z-[400] rounded-lg border border-slate-200/90 bg-white/95 px-3 py-2 shadow-md backdrop-blur-sm">
+      <div className="pointer-events-auto absolute bottom-3 right-3 z-[400] rounded-lg border border-slate-200/90 bg-white/95 px-3 py-2 shadow-md backdrop-blur-sm">
         <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
           Commercial Signal
         </div>

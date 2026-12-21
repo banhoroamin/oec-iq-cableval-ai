@@ -176,6 +176,9 @@ export default function AppShell() {
                 onClick={() => {
                   setActiveView(item.id);
                   setMobileNavOpen(false);
+                  if (typeof window !== "undefined") {
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                  }
                 }}
                 className={`group flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left transition-all ${
                   isActive

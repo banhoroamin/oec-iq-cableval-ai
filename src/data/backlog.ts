@@ -111,8 +111,8 @@ export const BACKLOG_PROJECTS: CableProject[] = [
     owner: "Balkan Carrier Group",
     yearDecommissioned: 2020,
     lengthKm: 760,
-    avgDepthM: 980,
-    mix: { coax: 22, lw: 42, lwp: 16, sa: 14, da: 6 },
+    avgDepthM: 1850,
+    mix: { coax: 10, lw: 62, lwp: 14, sa: 10, da: 4 },
     coordinates: [
       [43.61, 13.52],
       [43.05, 14.85],
@@ -131,8 +131,8 @@ export const BACKLOG_PROJECTS: CableProject[] = [
     owner: "Telefónica / Vodafone Consortium",
     yearDecommissioned: 2024,
     lengthKm: 1420,
-    avgDepthM: 3450,
-    mix: { coax: 0, lw: 82, lwp: 10, sa: 5, da: 3 },
+    avgDepthM: 3850,
+    mix: { coax: 0, lw: 90, lwp: 6, sa: 3, da: 1 },
     coordinates: [
       [43.35, -3.05],
       [45.1, -5.45],
