@@ -6,6 +6,7 @@ import {
   Map as MapIcon,
   Menu,
   Plus,
+  Presentation,
   Ship,
   SlidersHorizontal,
   X,
@@ -22,6 +23,7 @@ import DealSimulatorView, {
 } from "@/components/views/DealSimulatorView";
 import FleetUtilizationView from "@/components/views/FleetUtilizationView";
 import ImportCableModal from "@/components/modals/ImportCableModal";
+import PresentationMode from "@/components/views/PresentationMode";
 import { Button } from "@/components/ui/button";
 import { formatNumber } from "@/lib/utils";
 
@@ -57,6 +59,7 @@ export default function AppShell() {
   const [activeView, setActiveView] = useState<ActiveView>("backlog");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [importModalOpen, setImportModalOpen] = useState(false);
+  const [presentationOpen, setPresentationOpen] = useState(false);
   const [projects, setProjects] = useState<CableProject[]>(BACKLOG_PROJECTS);
   const [params, setParams] = useState<MarketAndOpexParams>(DEFAULT_PARAMS);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
@@ -205,7 +208,7 @@ export default function AppShell() {
             );
           })}
 
-          <div className="pt-4 px-1">
+          <div className="pt-4 px-1 space-y-2">
             <Button
               variant="circular"
               size="sm"
@@ -217,6 +220,18 @@ export default function AppShell() {
             >
               <Plus className="h-4 w-4" />
               Import RPL / GeoJSON
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full justify-center border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              onClick={() => {
+                setPresentationOpen(true);
+                setMobileNavOpen(false);
+              }}
+            >
+              <Presentation className="h-4 w-4 text-[#10B981]" />
+              Presentation Mode
             </Button>
           </div>
         </nav>
@@ -295,6 +310,14 @@ export default function AppShell() {
               <span className="h-2 w-2 rounded-full bg-[#10B981]" />
               CS Elli F · Active Portfolio ({selectedIds.size}/{projects.length})
             </div>
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => setPresentationOpen(true)}
+            >
+              <Presentation className="h-3.5 w-3.5 text-[#10B981]" />
+              Boardroom Deck
+            </Button>
           </div>
         </header>
 
@@ -340,6 +363,27 @@ export default function AppShell() {
         params={params}
         onClose={() => setImportModalOpen(false)}
         onImport={handleImportCable}
+      />
+
+      {/* Executive Boardroom Presentation Mode */}
+      <PresentationMode
+        open={presentationOpen}
+        projects={projects}
+        selectedIds={selectedIds}
+        params={params}
+        sim={sim}
+        onSelectSimProject={(project) =>
+          setSim({
+            projectId: project.id,
+            projectName: project.name,
+            routeLabel: project.routeLabel,
+            lengthKm: project.lengthKm,
+            avgDepthM: project.avgDepthM,
+            distanceToCadizKm: project.distanceToCadizKm,
+            mix: { ...project.mix },
+          })
+        }
+        onClose={() => setPresentationOpen(false)}
       />
     </div>
   );
